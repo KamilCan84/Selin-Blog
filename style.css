@@ -1,0 +1,379 @@
+@import url('https://fonts.googleapis.com/css2?family=Limelight&display=swap');
+
+/* Genel sıfırlama */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Use Limelight font everywhere */
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Limelight', cursive;
+    background: #7FFFD4; /* global background color */
+    min-height: 100vh;
+}
+
+/* Navbar alanı */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #111;
+    padding: 15px 40px;
+    
+}
+
+/* Logo */
+.logo {
+  display: flex;
+    color: #FDBCB4;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+/* Menü */
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+/* Linkler */
+.nav-menu a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    transition: 0.3s;
+ 
+}
+
+/* Hover */
+.nav-menu a:hover {
+    color: orange;
+}
+
+.navbar {
+    display: flex;
+    justify-content: flex-start;   /* keep items starting from left so menu can center with margin:auto */
+    align-items: center;           /* vertical center */
+    position: relative;           /* allow absolutely centering the menu */
+
+    height: 80px;
+    padding: 0 40px;
+
+    background-image: url("images/navbar-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    gap: 50px; /* logo ile menü arası */
+}
+.navbar {
+    display: flex;
+    align-items: center;
+
+    height: 80px;
+    padding: 0 40px;
+
+    background-image: url("images/navbar-bg.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+/* Logo sola */
+.logo {
+    color: #87CEEB; /* sky blue */
+    font-size: 40px;
+    font-weight: bold;
+}
+
+/* Menü ORTADA */
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+
+    /* absolutely center the menu within the navbar */
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Linkler */
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Photo on the far right in navbar */
+.navbar .nav-photo {
+    /* place the photo as a flex item at the end */
+    position: static;
+    margin-left: auto;
+    height: 60px;
+    object-fit: cover;
+}
+
+/* --- Boxes under the navbar --- */
+.boxes-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; /* align boxes by their top so heights follow content */
+    gap: 20px;
+    margin: 120px 40px; /* moved 100px down from original 20px */
+    padding: 10px 0;
+    width: calc(100% - 80px); /* align with navbar padding */
+    max-width: none;
+}
+
+.box {
+    width: 300px;
+    height: auto; /* size to content */
+    min-height: 340px; /* uniform initial height to match Turizm */
+    overflow: hidden; /* keep consistent box size before expansion */
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    transition: transform 0.25s ease; /* smooth shift */
+}
+
+/* Place leftmost box to the left and rightmost to the right (no horizontal transform) */
+.boxes-container .box:nth-child(1) { background: #FDBCB4; }
+.boxes-container .box:nth-child(2) { background: #87CEEB; }
+.boxes-container .box:nth-child(3) { background: #FFD166; }
+
+/* Box content: center text vertically and horizontally */
+.box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* start from top so height follows content */
+    text-align: center;
+    padding: 20px;
+    color: #111; /* dark text for contrast */
+    scroll-margin-top: 120px; /* offset for navbar when jumping to anchor */
+}
+
+.box-title {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.box-image {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+/* Profile image override for Özgeçmiş */
+#ozgecmis .box-image,
+#ozgecmis .profile-image {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 14px;
+}
+
+/* Larger circular profile in expanded modal */
+#ozgecmis.expanded .box-image,
+#ozgecmis.expanded .profile-image {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+}
+
+@media (max-width: 600px) {
+    .box-image {
+        height: 160px; /* taller image for larger mobile boxes */
+    }
+    /* ensure profile remains circular and scales on small screens */
+    #ozgecmis .box-image,
+    #ozgecmis .profile-image { width: 120px; height: 120px; }
+    #ozgecmis.expanded .box-image,
+    #ozgecmis.expanded .profile-image { width: 180px; height: 180px; }
+}
+
+.box-text {
+    font-size: 16px;
+    opacity: 0.95;
+    display: -webkit-box; /* clamp long preview text to keep boxes uniform */
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* make box look clickable */
+.box { cursor: pointer; }
+
+/* Mobile: remove fixed min-height so boxes fit content when stacked */
+@media (max-width: 600px) {
+    .box { min-height: 0; }
+}
+
+/* hidden expandable detail inside the box */
+.box-detail {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.25s ease;
+    padding-top: 0;
+}
+
+.box.open .box-detail {
+    max-height: 500px; /* big enough for content */
+    padding-top: 12px;
+}
+
+/* show/open appearance on click, hover or keyboard focus */
+.box.open,
+.box:hover,
+.box:focus,
+.box:focus-within {
+    box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+    transform: translateY(-6px);
+}
+
+/* show details on hover/focus as well */
+.box:hover .box-detail,
+.box:focus .box-detail,
+.box:focus-within .box-detail {
+    max-height: 500px;
+    padding-top: 12px;
+}
+
+/* highlight when targeted via anchor */
+.box:target {
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    transform: translateY(-6px);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+} 
+
+/* --- Expanded modal-style box --- */
+.box.expanded {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    width: min(1000px, 90%);
+    max-height: 80vh;
+    padding: 28px;
+    z-index: 1000;
+    border-radius: 12px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    background: white;
+    overflow: auto;
+    transition: all 0.35s ease;
+    cursor: default;
+    animation: modal-pop 0.28s cubic-bezier(0.2,0.8,0.2,1) both;
+}
+
+@keyframes modal-pop {
+    0% { transform: translate(-50%, -50%) scale(0.95); opacity: 0; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+/* layout inside expanded modal: side-by-side on wide screens */
+.box.expanded .expanded-inner {
+    display: block;
+}
+
+@media (min-width: 900px) {
+    .box.expanded .expanded-inner {
+        display: flex;
+        gap: 24px;
+        align-items: flex-start;
+    }
+    .box.expanded .expanded-inner .box-image {
+        width: 45%;
+        height: auto;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+    .box.expanded .expanded-inner .expanded-text {
+        width: 55%;
+    }
+}
+
+.box.expanded .box-detail {
+    max-height: 2000px;
+    padding-top: 16px;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 900;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+}
+.modal-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.box-close {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1001;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    font-size: 20px;
+    cursor: pointer;
+}
+.box-close[hidden] { display: none; }
+
+/* enlarge image inside expanded box */
+.box.expanded .box-image {
+    height: 260px;
+}
+
+/* button styles */
+.btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 12px;
+    border: 1px solid rgba(0,0,0,0.08);
+}
+
+.btn-primary {
+    background: #87CEEB;
+    color: #fff;
+    border: none;
+    box-shadow: 0 6px 18px rgba(135,206,235,0.18);
+}
+
+/* prevent page scroll while modal is open */
+body.modal-open { overflow: hidden; }
+
+/* Responsive: make boxes smaller on small screens and reduce shift */
+@media (max-width: 600px) {
+    .box {
+        width: 100%;
+        max-width: 500px;
+        height: auto; /* size to content on mobile */
+    }
+    .boxes-container {
+        flex-direction: column; /* stack boxes vertically */
+        gap: 16px;
+        padding: 8px 20px; /* smaller horizontal padding on mobile */
+        width: auto;
+    }
+    /* no horizontal transform on small screens */

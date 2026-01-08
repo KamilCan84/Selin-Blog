@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Navbar Örneği</title>
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    
+
+<nav id="top" class="navbar">
+    <div class="logo">Selin Blog</div>
+
+    <ul class="nav-menu">
+        <li><a href="#top">Anasayfa</a></li>
+        <li><a href="#anasayfa" data-target="anasayfa">Turizm</a></li>
+        <li><a href="#ozgecmis" data-target="ozgecmis">Özgeçmiş</a></li>
+        <li><a href="#iletisim" data-target="iletisim">İletişim</a></li>
+    </ul>
+    <img src="images/photo.jpg" class="nav-photo" alt="photo">
+
+</nav>
+
+<div class="boxes-container">
+    <div id="anasayfa" class="box" role="button" tabindex="0" aria-expanded="false" aria-controls="anasayfa-detail">
+        <div class="expanded-inner">
+            <img src="images/Turizm%201.jpg" alt="Turizm 1" class="box-image">
+            <div class="expanded-text">
+                <h3 class="box-title">Turizm</h3>
+                <p class="box-text">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dolorem illo dolor libero. Autem dignissimos enim culpa quo eos quae, nostrum quasi saepe atque ex, excepturi tempora earum quos eius illum?.</p>
+
+                <div id="anasayfa-detail" class="box-detail">
+                    <p></p>
+                    <ul>
+                        <li>Kapadokya — Balon turları ve peri bacaları</li>
+                        <li>Fethiye — Eşsiz koylar ve yamaç paraşütü</li>
+                        <li>Safranbolu — Tarihi koruma alanı ve geleneksel evler</li>
+                    </ul>
+                    <p>İsterseniz daha fazla içerik ekleyebilirim veya bu içeriği ayrı bir sayfaya bağlayabilirim.</p>
+                    <a href="turizm.html" class="btn btn-primary">Daha Fazla</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="ozgecmis" class="box">
+        <div class="expanded-inner">
+            <img src="images/Selin.jpg" alt="Selin" class="box-image profile-image">
+            <div class="expanded-text">
+                <h3 class="box-title">Özgeçmiş</h3>
+                <p class="box-text">20+ yıllık deneyimle otel yatırım, yönetim ve danışmanlık alanlarında uzman. Satış, pazarlama ve iş geliştirme odaklı çalışmalar yürütüyorum.</p>
+
+                <div id="ozgecmis-detail" class="box-detail">
+                    <p>Detaylar: With over 20 years of professional experience, she has held senior management positions in several leading domestic and international hotel investment and management groups, including Conrad, The Marmara, Intercontinental, Astaş Holding, and The Sofa Hotel. She focuses on sales, marketing, front office, brand, and business development, with extensive experience in hotel and residence management and group headquarters functions.</p>
+                    <ul>
+                        <li>2019-2022 — Şirket A, Frontend Developer</li>
+                        <li>2016-2019 — Şirket B, Web Tasarımcısı</li>
+                        <li>2011 — Double H Hotel & Hospitality Consultancy, Kurucu Ortak</li>
+                    </ul>
+                    <p>Ek olarak 2017'den beri otel teknolojileri ve yazılımları konusunda çalışıyor ve global firmaları Türkiye'de temsil etmektedir.</p>
+                    <a href="ozgecmis.html" class="btn btn-primary">Daha Fazla</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="iletisim" class="box">
+        <div class="expanded-inner">
+            <img src="images/photo.jpg" alt="İletişim foto" class="box-image">
+            <div class="expanded-text">
+                <h3 class="box-title">İletişim</h3>
+                <p class="box-text">Soruların mı var? Bana ulaş!</p>
+
+                <div id="iletisim-detail" class="box-detail">
+                    <p>Detaylar: E-posta, telefon ve sosyal medya hesaplarıma buradan ulaşabilirsiniz.</p>
+                    <ul>
+                        <li>Email: selin@example.com</li>
+                        <li>Telefon: +90 555 555 5555</li>
+                        <li>Instagram: <a href="https://instagram.com/selin" target="_blank">@selin</a></li>
+                    </ul>
+                    <p>İstersen iletişim formu veya harita ekleyebilirim.</p>
+                    <a href="iletisim.html" class="btn btn-primary">Daha Fazla</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modal-overlay" class="modal-overlay" hidden></div>
+<button id="box-close" class="box-close" hidden aria-hidden="true" aria-label="Kapat">✕</button>
+
+<script>
+(function(){
+  const boxes = document.querySelectorAll('.box');
+  const overlay = document.getElementById('modal-overlay');
+  const closeBtn = document.getElementById('box-close');
+  let expandedBox = null;
+
+  function openExpanded(box){
+    if (expandedBox === box) return;
+    if (expandedBox) closeExpanded();
+    expandedBox = box;
+    box.classList.add('expanded');
+    box.classList.add('open');
+    box.setAttribute('aria-expanded', 'true');
+    overlay.hidden = false; overlay.classList.add('show');
+    closeBtn.hidden = false; closeBtn.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    closeBtn.focus();
+  }
+
+  function closeExpanded(){
+    if (!expandedBox) return;
+    expandedBox.classList.remove('expanded');
+    expandedBox.classList.remove('open');
+    expandedBox.setAttribute('aria-expanded', 'false');
+    overlay.classList.remove('show'); overlay.hidden = true;
+    closeBtn.hidden = true; closeBtn.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    expandedBox.focus();
+    expandedBox = null;
+  }
+
+  boxes.forEach(box => {
+    const detail = box.querySelector('.box-detail');
+    if (!detail) return; // only interactive if details exist
+
+    box.setAttribute('role', 'button');
+    box.setAttribute('tabindex', '0');
+    box.setAttribute('aria-controls', detail.id || '');
+    box.setAttribute('aria-expanded', 'false');
+
+    box.addEventListener('click', function(e){
+      if (e.target.closest('a') || e.target.closest('button')) return;
+      openExpanded(box);
+    });
+
+    box.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openExpanded(box); }
+    });
+
+    box.addEventListener('mouseenter', function(){ if (!box.classList.contains('expanded')) box.setAttribute('aria-expanded', 'true'); });
+    box.addEventListener('mouseleave', function(){ if (!box.classList.contains('open') && !box.classList.contains('expanded')) box.setAttribute('aria-expanded', 'false'); });
+    box.addEventListener('focus', function(){ if (!box.classList.contains('expanded')) box.setAttribute('aria-expanded', 'true'); });
+    box.addEventListener('blur', function(){ if (!box.classList.contains('open') && !box.classList.contains('expanded')) box.setAttribute('aria-expanded', 'false'); });
+  });
+
+  // allow opening boxes from navbar links targeting box ids
+  const navLinks = document.querySelectorAll('.nav-menu a[data-target], .nav-menu a[href^="#"]');
+  navLinks.forEach(link => {
+    const target = (link.getAttribute('data-target') || link.getAttribute('href') || '').replace('#','');
+    if (!target) return;
+    const boxTarget = document.getElementById(target);
+    if (!boxTarget || !boxTarget.querySelector('.box-detail')) return;
+    link.addEventListener('click', function(e){
+      // prevent default anchor jump behavior so we control opening
+      e.preventDefault();
+      // optional: scroll to the box position before opening
+      boxTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      // open after a short delay so scrolling is noticeable
+      setTimeout(()=> openExpanded(boxTarget), 200);
+    });
+  });
+
+  closeBtn.addEventListener('click', closeExpanded);
+  overlay.addEventListener('click', closeExpanded);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeExpanded(); });
+})();
+</script>
+
+</body>
+</html>
